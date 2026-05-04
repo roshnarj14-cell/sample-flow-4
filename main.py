@@ -22,18 +22,13 @@ app.mount("/static", StaticFiles(directory=static_dir), name="static")
 def startup():
     init_db()
     try:
-        from database import get_connection
-        conn = get_connection()
-        count = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]
-        conn.close()
-        if count == 0:
-            import importlib.util
-            spec = importlib.util.spec_from_file_location(
-                "seed", os.path.join(os.path.dirname(__file__), "seed_demo_data.py"))
-            seed = importlib.util.module_from_spec(spec)
-            spec.loader.exec_module(seed)
-            seed.reset_and_seed()
-            print("==> SampleFlow: Seeded successfully")
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "seed", os.path.join(os.path.dirname(__file__), "seed_demo_data.py"))
+        seed = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(seed)
+        seed.reset_and_seed()
+        print("==> Seeded successfully")
     except Exception as e:
         print(f"==> Seed error: {e}")
 
