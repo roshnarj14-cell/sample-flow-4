@@ -5,4 +5,4 @@ python-multipart==0.0.9
 itsdangerous==2.2.0
 starlette==0.37.2
 openpyxl==3.1.5
-python-dotenv==1.2.2cc
+python-dotenv==1.2.2
